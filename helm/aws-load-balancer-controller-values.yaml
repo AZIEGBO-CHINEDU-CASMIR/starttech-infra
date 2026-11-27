@@ -1,0 +1,11 @@
+clusterName: starttech-cluster
+
+region: eu-north-1
+
+vpcId: REPLACE_WITH_TERRAFORM_VPC_ID
+
+serviceAccount:
+  create: true
+  name: aws-load-balancer-controller
+  annotations:
+    eks.amazonaws.com/role-arn: "REPLACE_WITH_TERRAFORM_ROLE_ARN"
