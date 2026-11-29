@@ -15,3 +15,8 @@ variable "frontend_bucket_name" {
   type        = string
   default     = "starttech-frontend-bucket-091296770104-eu-north-1"
 }
+variable "alb_domain_name" {
+  description = "DNS name of the backend Application Load Balancer. Leave empty until the ALB is created."
+  type        = string
+  default     = ""
+}

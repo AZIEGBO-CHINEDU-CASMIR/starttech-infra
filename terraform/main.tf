@@ -81,3 +81,14 @@ module "ecr" {
   repository_name = "starttech-backend-api"
   environment     = "production"
 }
+# 6. CDN Module - CloudFront for Frontend and Backend
+module "cdn" {
+  count  = var.alb_domain_name != "" ? 1 : 0
+  source = "./modules/cdn"
+
+  bucket_name                 = module.storage.bucket_name
+  bucket_arn                  = module.storage.bucket_arn
+  bucket_regional_domain_name = module.storage.bucket_regional_domain_name
+
+  alb_domain_name = var.alb_domain_name
+}

@@ -106,3 +106,19 @@ output "eks_oidc_provider_url" {
   description = "EKS OIDC provider URL"
   value       = module.eks.oidc_provider_url
 }
+# CloudFront Outputs
+
+output "cloudfront_distribution_id" {
+  description = "CloudFront distribution ID"
+  value       = length(module.cdn) > 0 ? module.cdn[0].cloudfront_distribution_id : null
+}
+
+output "cloudfront_distribution_domain_name" {
+  description = "CloudFront distribution domain name"
+  value       = length(module.cdn) > 0 ? module.cdn[0].cloudfront_distribution_domain_name : null
+}
+
+output "cloudfront_distribution_arn" {
+  description = "CloudFront distribution ARN"
+  value       = length(module.cdn) > 0 ? module.cdn[0].cloudfront_distribution_arn : null
+}
